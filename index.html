@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Leave Management System</title>
+  <meta name="description" content="A modern, streamlined platform for students to apply for leave and for admins to manage requests efficiently." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a class="navbar-brand" href="index.html" id="nav-home-logo">
+      <div class="brand-icon" aria-hidden="true">🎓</div>
+      Leave<span>System</span>
+    </a>
+
+    <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="navbar-links" id="nav-links" role="list">
+      <li><a href="index.html" class="active" id="nav-home"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="apply_leave.html" id="nav-apply"><i class="fa-solid fa-file-pen"></i> Apply Leave</a></li>
+      <li><a href="view_leaves.php" class="nav-cta" id="nav-admin"><i class="fa-solid fa-shield-halved"></i> Admin Panel</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-shape hero-shape-1" aria-hidden="true"></div>
+    <div class="hero-shape hero-shape-2" aria-hidden="true"></div>
+
+    <div class="hero-badge" aria-label="System type">
+      <i class="fa-solid fa-circle-check" style="color:#10b981"></i>
+      Academic Leave Portal
+    </div>
+
+    <h1 id="hero-heading">
+      Student Leave<br>
+      <span class="gradient-text">Management System</span>
+    </h1>
+
+    <p>
+      A modern, streamlined platform that makes leave applications effortless for students
+      and leave management transparent for administrators.
+    </p>
+
+    <div class="hero-actions">
+      <a href="apply_leave.html" class="btn btn-primary" id="hero-apply-btn">
+        <i class="fa-solid fa-file-pen"></i> Apply for Leave
+      </a>
+      <a href="view_leaves.php" class="btn btn-secondary" id="hero-admin-btn">
+        <i class="fa-solid fa-table-columns"></i> Admin Dashboard
+      </a>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ── -->
+  <section class="features" aria-label="System features">
+    <div class="feature-card">
+      <div class="feature-icon" aria-hidden="true">📝</div>
+      <h3>Quick Applications</h3>
+      <p>Submit leave requests in seconds with a clean, intuitive form — no paperwork, no hassle.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" aria-hidden="true">⚡</div>
+      <h3>Real-Time Tracking</h3>
+      <p>Track your leave request status instantly. Get notified whether it's Approved, Pending, or Rejected.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" aria-hidden="true">🛡️</div>
+      <h3>Admin Control</h3>
+      <p>A powerful dashboard for administrators to review, approve, or reject leave requests efficiently.</p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-brand">
+      <i class="fa-solid fa-graduation-cap"></i>
+      Student Leave Management System
+    </div>
+    <p>&copy; <span id="yr"></span> · Built with <i class="fa-solid fa-heart" style="color:#ef4444;font-size:0.8rem;"></i> for Academic Excellence</p>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Hamburger toggle
+    const btn = document.getElementById('hamburger-btn');
+    const nav = document.getElementById('nav-links');
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+
+    // Close nav on link click (mobile)
+    nav.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => nav.classList.remove('open'))
+    );
+  </script>
+</body>
+</html>

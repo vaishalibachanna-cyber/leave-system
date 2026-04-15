@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply for Leave · Student Leave Management System</title>
+  <meta name="description" content="Submit a leave application easily with your student details, reason, and dates." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a class="navbar-brand" href="index.html" id="nav-home-logo">
+      <div class="brand-icon" aria-hidden="true">🎓</div>
+      Leave<span>System</span>
+    </a>
+
+    <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="navbar-links" id="nav-links" role="list">
+      <li><a href="index.html" id="nav-home"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="apply_leave.html" class="active" id="nav-apply"><i class="fa-solid fa-file-pen"></i> Apply Leave</a></li>
+      <li><a href="view_leaves.php" class="nav-cta" id="nav-admin"><i class="fa-solid fa-shield-halved"></i> Admin Panel</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── FORM PAGE ── -->
+  <main class="form-page" id="main-content">
+    <div class="card form-card" id="leave-form-card">
+
+      <!-- Success Alert (hidden by default, shown via JS after submission) -->
+      <div class="alert alert-success" id="success-alert" role="alert" style="display:none">
+        <i class="fa-solid fa-circle-check"></i>
+        <div>
+          <strong>Leave Submitted!</strong><br>
+          <span style="font-weight:400">Your request has been sent to the admin for review.</span>
+        </div>
+      </div>
+
+      <!-- Card Header -->
+      <div class="card-header">
+        <div class="card-icon" aria-hidden="true">
+          <i class="fa-solid fa-file-pen" style="color:#fff"></i>
+        </div>
+        <div>
+          <h2>Leave Application</h2>
+          <p>Fill in the details below to submit your request</p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form action="submit_leave.php" method="post" id="leave-form" novalidate>
+
+        <!-- Name -->
+        <div class="form-group">
+          <label for="name-input">
+            <i class="fa-solid fa-user"></i> Student Name
+          </label>
+          <input
+            type="text"
+            class="form-control"
+            id="name-input"
+            name="name"
+            placeholder="e.g., Arjun Sharma"
+            required
+            autocomplete="name"
+          />
+        </div>
+
+        <!-- Roll Number -->
+        <div class="form-group">
+          <label for="roll-input">
+            <i class="fa-solid fa-id-badge"></i> Roll Number
+          </label>
+          <input
+            type="text"
+            class="form-control"
+            id="roll-input"
+            name="roll"
+            placeholder="e.g., CS2024001"
+            required
+          />
+        </div>
+
+        <!-- Reason -->
+        <div class="form-group">
+          <label for="reason-input">
+            <i class="fa-solid fa-comment-dots"></i> Reason for Leave
+          </label>
+          <textarea
+            class="form-control"
+            id="reason-input"
+            name="reason"
+            placeholder="Briefly describe your reason for leave..."
+            required
+          ></textarea>
+        </div>
+
+        <!-- From / To Dates -->
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0">
+            <label for="from-date-input">
+              <i class="fa-solid fa-calendar-day"></i> From Date
+            </label>
+            <input
+              type="date"
+              class="form-control"
+              id="from-date-input"
+              name="from_date"
+              required
+            />
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label for="to-date-input">
+              <i class="fa-solid fa-calendar-check"></i> To Date
+            </label>
+            <input
+              type="date"
+              class="form-control"
+              id="to-date-input"
+              name="to_date"
+              required
+            />
+          </div>
+        </div>
+        <p class="form-hint" style="margin-top:8px;margin-bottom:24px;">
+          <i class="fa-solid fa-circle-info" style="color:var(--primary-light)"></i>
+          Ensure the "To" date is on or after the "From" date.
+        </p>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary btn-submit" id="submit-leave-btn">
+          <i class="fa-solid fa-paper-plane"></i> Submit Leave Request
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-brand">
+      <i class="fa-solid fa-graduation-cap"></i>
+      Student Leave Management System
+    </div>
+    <p>&copy; <span id="yr"></span> · <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Hamburger
+    const btn = document.getElementById('hamburger-btn');
+    const nav = document.getElementById('nav-links');
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    nav.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => nav.classList.remove('open'))
+    );
+
+    // Show success alert if ?success=1 is in URL (set by PHP after redirect)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('success') === '1') {
+      const alert = document.getElementById('success-alert');
+      alert.style.display = 'flex';
+      // Remove param from URL bar
+      window.history.replaceState({}, '', 'apply_leave.html');
+    }
+
+    // Client-side date validation
+    const form = document.getElementById('leave-form');
+    form.addEventListener('submit', function(e) {
+      const from = document.getElementById('from-date-input').value;
+      const to   = document.getElementById('to-date-input').value;
+      if (from && to && to < from) {
+        e.preventDefault();
+        alert('"To Date" cannot be earlier than "From Date".');
+      }
+    });
+  </script>
+</body>
+</html>

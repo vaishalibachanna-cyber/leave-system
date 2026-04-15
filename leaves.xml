@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<leaves>
+  <leave>
+    <name>Arjun Sharma</name>
+    <roll>CS2024001</roll>
+    <reason>Medical appointment and post-treatment rest</reason>
+    <from>2026-04-10</from>
+    <to>2026-04-12</to>
+    <status>Approved</status>
+    <submitted>2026-04-09 10:30:00</submitted>
+  </leave>
+  <leave>
+    <name>Priya Nair</name>
+    <roll>CS2024042</roll>
+    <reason>Family function — sister's wedding ceremony</reason>
+    <from>2026-04-15</from>
+    <to>2026-04-17</to>
+    <status>Approved</status>
+    <submitted>2026-04-13 14:15:00</submitted>
+  </leave>
+  <leave>
+    <name>Rahul Verma</name>
+    <roll>EC2024019</roll>
+    <reason>State-level cricket tournament representation</reason>
+    <from>2026-04-18</from>
+    <to>2026-04-20</to>
+    <status>Approved</status>
+    <submitted>2026-04-14 09:00:00</submitted>
+  </leave>
+  <leave>
+    <name>Sneha Patel</name>
+    <roll>ME2024007</roll>
+    <reason>Fever and viral infection — doctor advised rest</reason>
+    <from>2026-04-08</from>
+    <to>2026-04-09</to>
+    <status>Approved</status>
+    <submitted>2026-04-07 18:45:00</submitted>
+  </leave>
+  <leave>
+    <name>Kiran Rao</name>
+    <roll>CS2024033</roll>
+    <reason>Inter-college hackathon participation</reason>
+    <from>2026-04-22</from>
+    <to>2026-04-23</to>
+    <status>Pending</status>
+    <submitted>2026-04-15 08:00:00</submitted>
+  </leave>
+<leave><name>Vaishali</name><roll>20231cse0755</roll><reason>medical leave</reason><from>2026-04-16</from><to>2026-04-20</to><status>Pending</status><submitted>2026-04-15 10:55:39</submitted></leave><leave><name>Shanta</name><roll>20231cse700</roll><reason>Eye problem</reason><from>2026-04-16</from><to>2026-04-18</to><status>Pending</status><submitted>2026-04-15 10:58:20</submitted></leave></leaves>
